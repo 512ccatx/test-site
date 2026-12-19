@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /404
+
+Sitemap: https://512controllerclinic.com/sitemap.xml

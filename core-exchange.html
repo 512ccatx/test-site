@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Exchange - 512 Controller Clinic</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<meta name="description" content="Skip the repair wait time. Buy a refurbished controller or module today and get your refundable Core deposit back when you mail us your old drifting core.">
+<meta property="og:title" content="512 Controller Clinic Core Exchange">
+<meta property="og:description" content="Skip the repair wait time. Buy a refurbished TMR-upgraded controller or module today and get your $25 core deposit refunded when you mail us your old drifting core.">
+<meta property="og:image" content="https://512controllerclinic.com/images/logo.png">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VP623EZ7RT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VP623EZ7RT');
+</script>
+
+<style>
+  .stock-status {
+    min-height: 28px;
+    margin-bottom: 14px;
+  }
+  .stock-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .stock-in {
+    background: rgba(74, 222, 128, 0.15);
+    color: #4ade80;
+    border: 1px solid #4ade80;
+  }
+  .stock-out {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid #f59e0b;
+  }
+  .notify-btn {
+    display: inline-block;
+    width: 100%;
+    box-sizing: border-box;
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #0ea5e9;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .notify-btn:hover {
+    background: #0ea5e9;
+    color: #0f172a;
+  }
+
+  /* Restock Notification Modal */
+  .restock-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .restock-modal.open {
+    display: flex;
+  }
+  .restock-card {
+    background: #1e293b;
+    border: 1px solid #0ea5e9;
+    border-radius: 10px;
+    padding: 28px 24px;
+    max-width: 420px;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+  .restock-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .restock-close:hover {
+    color: #ffffff;
+  }
+  .restock-card input[type="email"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 10px 0 16px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 1rem;
+  }
+</style>
+</head>
+
+<body>
+<header id="site-header"></header>
+
+<main>
+<div class="container">
+<h1 class="page-title">Get Back to Gaming. No Repair Wait.</h1>
+<p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.2rem;">Why wait for your controller to be repaired when you can have a professionally refurbished replacement shipped directly to your door? Our Core Exchange program gets you back in the game while we take care of your original controller.</p>
+
+<section class="section-cards" style="margin-bottom: 40px;">
+   <div class="card">
+       <h3 style="color: #4ade80;">1. Buy &amp; Receive</h3>
+       <p>Pay the upfront cost. We will ship a professionally refurbished and tested replacement unit to you within 1 business day so you can get right back to gaming.</p>
+   </div>
+   <div class="card">
+       <h3 style="color: #4ade80;">2. Swap &amp; Ship</h3>
+       <p>Once your new unit arrives, place your old core into the exact same box. Attach the included prepaid return label and drop it in the mail within 7 days.</p>
+   </div>
+   <div class="card">
+       <h3 style="color: #4ade80;">3. Get Your Deposit Back</h3>
+       <p>Once we receive and inspect your old core, we will refund $25 back to your original payment method within 48 hours.</p>
+   </div>
+</section>
+
+<table class="core-breakdown">
+   <thead>
+       <tr>
+           <th>Example: PS5 / Xbox Core Swap</th>
+           <th style="text-align: right;">Amount</th>
+       </tr>
+   </thead>
+   <tbody>
+       <tr>
+           <td>Refurbished TMR Controller</td>
+           <td style="text-align: right;">$54.99</td>
+       </tr>
+       <tr>
+           <td>Refundable Core Charge</td>
+           <td style="text-align: right;">$25.00</td>
+       </tr>
+       <tr>
+           <td>Upfront Checkout Total</td>
+           <td style="text-align: right;">$79.99</td>
+       </tr>
+       <tr>
+           <td>Refund After Qualifying Core Return</td>
+           <td style="text-align: right;">-$25.00</td>
+       </tr>
+       <tr>
+           <td>Final Net Cost</td>
+           <td style="text-align: right;">$54.99</td>
+       </tr>
+   </tbody>
+</table>
+<p style="text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 10px; margin-bottom: 35px;">Same flat $25 refundable core charge applies to PS5 DualSense Edge TMR Modules ($59.99 net / $84.99 upfront) and PS4 DualShock ($49.99 net / $74.99 upfront).</p>
+
+<div class="content-box">
+   <h3 style="border-bottom: 1px solid #444; padding-bottom: 10px;">Core Condition Requirements</h3>
+   <p>To qualify for the refund, your returned core must meet the following guidelines:</p>
+
+   <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+       <div style="flex: 1; min-width: 250px; background: #1a1a1a; padding: 15px; border-radius: 5px; border-left: 4px solid #4ade80;">
+           <h4 style="color: #4ade80; margin-bottom: 10px;">✅ Acceptable</h4>
+           <ul style="list-style-type: none; margin-left: 0; color: #ccc;">
+               <li style="margin-bottom: 5px;">• Stick drift</li>
+               <li style="margin-bottom: 5px;">• Unresponsive or sticky buttons</li>
+               <li style="margin-bottom: 5px;">• Degraded or dead batteries</li>
+               <li style="margin-bottom: 5px;">• <strong>Must</strong> be Original Equipment (Official Sony or Microsoft)</li>
+               <li style="margin-bottom: 5px;">• <strong>Must</strong> be able to power on and connect to the console</li>
+           </ul>
+       </div>
+
+       <div style="flex: 1; min-width: 250px; background: #1a1a1a; padding: 15px; border-radius: 5px; border-left: 4px solid #f87171;">
+           <h4 style="color: #f87171; margin-bottom: 10px;">❌ Unacceptable</h4>
+           <ul style="list-style-type: none; margin-left: 0; color: #ccc;">
+               <li style="margin-bottom: 5px;">• Physical damage (cracked, smashed, or missing shell pieces)</li>
+               <li style="margin-bottom: 5px;">• Liquid or water damage</li>
+               <li style="margin-bottom: 5px;">• Third-party or knock-off brands</li>
+           </ul>
+       </div>
+   </div>
+   <p style="font-size: 0.85rem; color: #888; margin-top: 15px; font-style: italic;">*If a core is inspected and found to be in an unacceptable condition, no refund will be issued and the broken unit will be mailed back to you at owner's expense or can be donated as a parts controller at your discretion.</p>
+
+   <div style="background-color: #1a1a1a; padding: 15px; border-radius: 5px; border-left: 4px solid #ffd700; margin-top: 25px;">
+       <p style="font-size: 0.9rem; color: #ccc; margin: 0; line-height: 1.6;">
+           <strong style="color: #ffd700;">*Cosmetic Condition:</strong> Our controllers and modules are refurbished. While they are fully tested and verified to function properly, they may show minor signs of previous use or cosmetic wear.<br><br>
+           <strong style="color: #ffd700;">*Color &amp; Revision Disclaimer:</strong> We cannot guarantee that the refurbished controller you receive will be the exact same color or board revision as the core you send in. However, if you email us before ordering to let us know what you currently have, we will do our absolute best to send you an identical match!
+       </p>
+   </div>
+</div>
+
+<div class="content-box" style="margin-top: 30px; text-align: center;">
+   <h3>Ready to Swap?</h3>
+   <p style="margin-bottom: 25px;">After you place your order, we will reach out with your tracking number. <br><span style="color: #aaa; font-size: 0.9rem;">(If we are currently out of stock waiting for cores to return, we will contact you immediately. You can choose to wait for the next available unit, receive a full refund, or switch to a standard repair.)</span></p>
+
+   <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+
+       <div data-stock-key="edge" data-item-name="PS5 Edge Module" style="background: #1a1a1a; border: 1px solid #444; border-radius: 8px; padding: 25px; width: 260px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+           <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">PS5 Edge Module</h4>
+           <div class="stock-status"></div>
+           <a target="_blank" rel="noopener noreferrer" href="https://square.link/u/qCh7ctSI" class="btn buy-btn" style="width: 100%; box-sizing: border-box;">Buy Now - $59.99</a>
+           <p style="color: #4ade80; font-size: 0.9rem; margin-top: 15px; margin-bottom: 0;">Plus $25 Refundable Core Charge</p>
+       </div>
+
+       <div data-stock-key="ps5" data-item-name="PS5 DualSense Core Exchange" style="background: #1a1a1a; border: 1px solid #444; border-radius: 8px; padding: 25px; width: 260px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+           <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">PS5 DualSense</h4>
+           <div class="stock-status"></div>
+           <a target="_blank" rel="noopener noreferrer" href="https://square.link/u/i0qNDUKJ?src=embed" class="btn buy-btn" style="width: 100%; box-sizing: border-box;">Buy Now - $54.99</a>
+           <p style="color: #4ade80; font-size: 0.9rem; margin-top: 15px; margin-bottom: 0;">Plus $25 Refundable Core Charge</p>
+       </div>
+
+       <div data-stock-key="xbox" data-item-name="Xbox Series X/S Core Exchange" style="background: #1a1a1a; border: 1px solid #444; border-radius: 8px; padding: 25px; width: 260px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+           <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">Xbox Series X/S</h4>
+           <div class="stock-status"></div>
+           <a target="_blank" rel="noopener noreferrer" href="https://square.link/u/pZkQRECa?src=embed" class="btn buy-btn" style="width: 100%; box-sizing: border-box;">Buy Now - $54.99</a>
+           <p style="color: #4ade80; font-size: 0.9rem; margin-top: 15px; margin-bottom: 0;">Plus $25 Refundable Core Charge</p>
+       </div>
+
+       <div data-stock-key="ps4" data-item-name="PS4 DualShock Core Exchange" style="background: #1a1a1a; border: 1px solid #444; border-radius: 8px; padding: 25px; width: 260px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+           <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.3rem;">PS4 DualShock</h4>
+           <div class="stock-status"></div>
+           <a target="_blank" rel="noopener noreferrer" href="https://square.link/u/IAxwZKv4?src=embed" class="btn buy-btn" style="width: 100%; box-sizing: border-box;">Buy Now - $49.99</a>
+           <p style="color: #4ade80; font-size: 0.9rem; margin-top: 15px; margin-bottom: 0;">Plus $25 Refundable Core Charge</p>
+       </div>
+
+   </div>
+
+   <hr style="margin: 30px 0; border-color: #444;">
+
+   <p style="color: #ccc;">Want to keep your original controller instead?</p>
+   <a href="request.html" class="btn btn-secondary">Request a Standard Repair</a>
+</div>
+
+</div>
+</main>
+
+<!-- Restock Notification Modal -->
+<div id="restockModal" class="restock-modal" aria-hidden="true">
+  <div class="restock-card">
+    <button type="button" class="restock-close" id="closeRestockModal" aria-label="Close">&times;</button>
+    <h3 style="margin: 0 0 8px 0; color: #0ea5e9;">Get Notified When Back in Stock</h3>
+    <p id="restockItemLabel" style="margin: 0 0 12px 0; color: #cbd5e1; font-size: 0.95rem;"></p>
+
+    <!-- REPLACE YOUR_RESTOCK_FORM_ID WITH YOUR NEW FORMSPREE RESTOCK FORM URL -->
+    <form id="restockForm" action="https://formspree.io/f/mnpvzdny" method="POST">
+      <input type="hidden" name="item_requested" id="restockItemInput" value="">
+      <label for="restockEmail" style="color: #e2e8f0; font-size: 0.9rem;">Your Email Address</label>
+      <input type="email" id="restockEmail" name="email" placeholder="you@example.com" required>
+      <button type="submit" class="btn" style="width: 100%; box-sizing: border-box;">Notify Me When Available</button>
+    </form>
+
+    <p id="restockConfirm" style="display: none; color: #4ade80; margin: 14px 0 0 0; font-weight: bold;">
+      You're on the list! We'll email you as soon as this item is back in stock.
+    </p>
+    <p id="restockError" style="display: none; color: #f87171; margin: 14px 0 0 0; font-size: 0.9rem;">
+      Something went wrong submitting your email. Please try again or email us at 512ccatx@gmail.com.
+    </p>
+  </div>
+</div>
+
+<footer>
+<div class="container">
+<p>512 Controller Clinic - Austin, Texas</p>
+<p>"Reducing e-waste, one controller at a time."</p>
+
+<div class="social-icons">
+<a href="https://www.facebook.com/profile.php?id=61583093071897" target="_blank" rel="noopener noreferrer">
+<img src="images/facebook_logo.png" alt="512 Controller Clinic on Facebook">
+</a>
+<a href="https://www.instagram.com/512controllerclinic" target="_blank" rel="noopener noreferrer">
+<img src="images/instagram_logo.png" alt="512 Controller Clinic on Instagram">
+</a>
+</div>
+</div>
+</footer>
+
+<script src="nav.js"></script>
+<script src="weather.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // REPLACE WITH YOUR 512-stats WORKER URL + /stock
+  var STOCK_API_URL = "https://512-stats.512ccatx.workers.dev/stock";
+
+  var modal = document.getElementById("restockModal");
+  var closeBtn = document.getElementById("closeRestockModal");
+  var itemLabel = document.getElementById("restockItemLabel");
+  var itemInput = document.getElementById("restockItemInput");
+  var form = document.getElementById("restockForm");
+  var confirmMsg = document.getElementById("restockConfirm");
+  var errorMsg = document.getElementById("restockError");
+
+  function openRestockModal(itemName) {
+    itemLabel.textContent = "Enter your email and we'll let you know as soon as the " + itemName + " is ready to ship.";
+    itemInput.value = itemName;
+    form.style.display = "block";
+    confirmMsg.style.display = "none";
+    errorMsg.style.display = "none";
+    form.reset();
+    itemInput.value = itemName; // Keep hidden item name after form.reset()
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeRestockModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  closeBtn.addEventListener("click", closeRestockModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeRestockModal();
+  });
+
+  // Submit restock signup to Formspree without leaving the page
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorMsg.style.display = "none";
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
+    })
+      .then(function (res) {
+        if (res.ok) {
+          form.style.display = "none";
+          confirmMsg.style.display = "block";
+        } else {
+          errorMsg.style.display = "block";
+        }
+      })
+      .catch(function () {
+        errorMsg.style.display = "block";
+      });
+  });
+
+  // Fetch live availability from your 512-stats Cloudflare Worker
+  fetch(STOCK_API_URL)
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (stock) {
+      if (!stock) return;
+      document.querySelectorAll("[data-stock-key]").forEach(function (card) {
+        var key = card.getAttribute("data-stock-key");
+        var itemName = card.getAttribute("data-item-name") || "Controller";
+        var statusEl = card.querySelector(".stock-status");
+        var buyBtn = card.querySelector(".buy-btn");
+
+        if (stock[key] === true) {
+          statusEl.innerHTML = '<span class="stock-badge stock-in">In Stock — Ready to Ship</span>';
+        } else if (stock[key] === false) {
+          statusEl.innerHTML = '<span class="stock-badge stock-out">Temporarily Out of Stock</span>';
+          if (buyBtn) {
+            var notifyBtn = document.createElement("button");
+            notifyBtn.type = "button";
+            notifyBtn.className = "notify-btn";
+            notifyBtn.textContent = "Notify Me When Back in Stock";
+            notifyBtn.addEventListener("click", function () { openRestockModal(itemName); });
+            buyBtn.replaceWith(notifyBtn);
+          }
+        }
+      });
+    })
+    .catch(function () {
+      // Fail silently: leaves the normal Buy Now buttons visible if the Worker is unreachable
+    });
+});
+</script>
+
+</body>
+</html>

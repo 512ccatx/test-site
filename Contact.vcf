@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:512 Controller Clinic
+ORG:512 Controller Clinic
+X-ABShowAs:COMPANY
+TEL;TYPE=WORK,VOICE,PREF:+1-833-714-5848
+EMAIL;TYPE=INTERNET,WORK,PREF:512ccatx@gmail.com
+URL;TYPE=WORK,PREF:https://512controllerclinic.com/
+ADR;TYPE=WORK:;;;Austin;TX;;USA
+NOTE:Controller Repair, TMR Stick Drift Upgrades & Custom Builds - Reducing e-waste, one controller at a time.
+END:VCARD

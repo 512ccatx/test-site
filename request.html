@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Service - 512 Controller Clinic</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="description" content="Ready to fix your stick drift or build your dream controller? Fill out our request form for a free quote and shipping instructions. Fast Austin service.">
+    <meta property="og:title" content="Request a Repair or Custom Build - 512 Controller Clinic">
+    <meta property="og:description" content="Fill out our request form for a free controller repair or custom build quote. Local Austin drop-off and mail-in service available.">
+    <meta property="og:image" content="https://512controllerclinic.com/images/logo.png">
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VP623EZ7RT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VP623EZ7RT');
+    </script>
+
+    <style>
+        .bdm-widget {
+            background-color: #252525;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: inherit;
+        }
+        .bdm-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .bdm-title {
+            color: #fff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .bdm-badge {
+            background: #333;
+            color: #aaa;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+        .bdm-btn-usb {
+            background-color: #007bff; 
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .bdm-btn-usb:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+        }
+        .bdm-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .bdm-btn-xbox {
+            background-color: #107c10;
+        }
+        .bdm-btn-xbox:hover {
+            background-color: #0b5c0b;
+        }
+        .bdm-status {
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            min-height: 24px;
+        }
+        .bdm-result-box {
+            display: none; 
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-align: left;
+            animation: fadeIn 0.5s ease;
+        }
+        .bdm-result-title {
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 5px 0;
+            font-weight: 800;
+        }
+        .bdm-result-desc {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        .manual-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .manual-btn {
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            flex: 1;
+            font-weight: bold;
+        }
+        .manual-btn:hover {
+            border-color: #007bff;
+            background: #444;
+        }
+        details summary {
+            cursor: pointer;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            user-select: none;
+        }
+        details summary:hover { color: #fff; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .text-green { color: #4ade80; }
+        .text-red { color: #f87171; }
+        .text-yellow { color: #facc15; }
+        .text-blue { color: #0ea5e9; }
+        
+        .submit-estimate-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .estimate-box {
+            background: #141a24;
+            border: 1px solid #0ea5e9;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-align: right;
+            min-width: 190px;
+        }
+        .estimate-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+        .estimate-amount {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #4ade80;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+        .estimate-note {
+            display: block;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .bdm-result-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 14px;
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+        .bdm-result-label {
+            color: #94a3b8;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .bdm-result-val {
+            color: #ffffff;
+            font-family: monospace;
+            word-break: break-word;
+        }
+        .bdm-lock-badge {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .bdm-warn-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .bdm-clear-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .bdm-clear-btn:hover {
+            color: #fff;
+            border-color: #94a3b8;
+        }
+    </style>
+
+<link rel="canonical" href="https://512controllerclinic.com/request">
+<meta property="og:site_name" content="512 Controller Clinic">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://512controllerclinic.com/request">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Request Service - 512 Controller Clinic">
+<meta name="twitter:description" content="Ready to fix your stick drift or build your dream controller? Fill out our request form for a free quote and shipping instructions. Fast Austin service.">
+<meta name="twitter:image" content="https://512controllerclinic.com/images/logo.png">
+</head>
+
+<body>
+<header id="site-header"></header>
+
+<main>
+    
+    <div class="container">
+        <h1 class="page-title">Get a Free Quote</h1>
+        <div style="background: linear-gradient(135deg, #1a1a1a, #2a2a2a); border: 1px solid #4dd2ff; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 30px;">
+            <h3 style="margin-bottom: 10px; color: #fff;">Don't want to wait for a repair?</h3>
+            <p style="color: #ccc; margin-bottom: 15px;">Use our Core Exchange Program. We ship you a refurbished TMR controller within 1 business day, and you mail us your broken one for a $25 refundable core charge back.</p>
+            <a href="core-exchange.html" class="btn" style="background-color: #4ade80; color: #1a1a1a;">Go to Core Exchange</a>
+        </div>
+
+
+
+
+
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Ready to get your controller fixed or start a custom build? Fill out the form below with as much detail as possible.</p>
+
+       <form id="repairForm" class="form-container" action="https://formspree.io/f/mblqjpgg" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Your Name (Required)</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email (Required)</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number (Great for text updates)</label>
+                <input type="text" id="phone" name="phone">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #ccc; margin-top: 10px; font-weight: normal; cursor: pointer;">
+                    <input type="checkbox" name="text_opt_in" value="Yes, opted in" style="width: auto; margin: 0; cursor: pointer;">
+                    I opt in to receive text message updates from 833.714.5848
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Street Address</label>
+                <input type="text" id="address" name="address" placeholder="123 Gaming Ln">
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Austin">
+            </div>
+
+            <div class="form-group">
+                <label for="state">State</label>
+                <select id="state" name="state">
+                    <option value="" disabled selected>Select a State</option>
+                    <option value="AL">Alabama</option>
+                    <option value="AK">Alaska</option>
+                    <option value="AZ">Arizona</option>
+                    <option value="AR">Arkansas</option>
+                    <option value="CA">California</option>
+                    <option value="CO">Colorado</option>
+    <option value="CT">Connecticut</option>
+    <option value="DE">Delaware</option>
+    <option value="DC">District Of Columbia</option>
+    <option value="FL">Florida</option>
+    <option value="GA">Georgia</option>
+    <option value="HI">Hawaii</option>
+    <option value="ID">Idaho</option>
+    <option value="IL">Illinois</option>
+    <option value="IN">Indiana</option>
+    <option value="IA">Iowa</option>
+    <option value="KS">Kansas</option>
+    <option value="KY">Kentucky</option>
+    <option value="LA">Louisiana</option>
+    <option value="ME">Maine</option>
+    <option value="MD">Maryland</option>
+    <option value="MA">Massachusetts</option>
+    <option value="MI">Michigan</option>
+    <option value="MN">Minnesota</option>
+    <option value="MS">Mississippi</option>
+    <option value="MO">Missouri</option>
+    <option value="MT">Montana</option>
+    <option value="NE">Nebraska</option>
+    <option value="NV">Nevada</option>
+    <option value="NH">New Hampshire</option>
+    <option value="NJ">New Jersey</option>
+    <option value="NM">New Mexico</option>
+    <option value="NY">New York</option>
+    <option value="NC">North Carolina</option>
+    <option value="ND">North Dakota</option>
+    <option value="OH">Ohio</option>
+    <option value="OK">Oklahoma</option>
+    <option value="OR">Oregon</option>
+    <option value="PA">Pennsylvania</option>
+    <option value="RI">Rhode Island</option>
+    <option value="SC">South Carolina</option>
+    <option value="SD">South Dakota</option>
+    <option value="TN">Tennessee</option>
+    <option value="TX">Texas</option>
+    <option value="UT">Utah</option>
+    <option value="VT">Vermont</option>
+    <option value="VA">Virginia</option>
+    <option value="WA">Washington</option>
+    <option value="WV">West Virginia</option>
+    <option value="WI">Wisconsin</option>
+    <option value="WY">Wyoming</option>
+
+                    
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="zip">Zip Code</label>
+                <input type="text" id="zip" name="zip" placeholder="78750">
+            </div>
+
+            <div class="form-group">
+                <label>How will you get your controller to us?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="delivery_method" value="Drop-Off"> Drop Off (Austin, TX)</label>
+                    <label><input type="radio" name="delivery_method" value="Mail-In"> Customer Mail-In (I will ship it to you + $7.50 for return shipping)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>What service are you looking for? (Select all that apply)</label>
+                <div class="radio-group">
+                     <label><input type="checkbox" name="service_type" value="TMR Install"> Stick Drift Repair: TMR Install (Starts at $45)</label>
+                     <label><input type="checkbox" name="service_type" value="Repair"> Repair: My controller is broken (Starts at $25 for diagnosis fee)</label>
+                    <label><input type="checkbox" name="service_type" value="Modification"> Modification / Upgrade</label>
+                    <label><input type="checkbox" name="service_type" value="Custom Build"> Custom Build (Refurbished/New)</label>
+                    <label><input type="checkbox" name="service_type" value="Deep Cleaning"> Deep Cleaning (Free with most services)</label>
+                    <label><input type="checkbox" name="service_type" value="Battery Test"> Battery Test (+$5**)</label>
+                    <label><input type="checkbox" name="service_type" value="Other"> Other / Not Sure</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px; padding: 15px; background: #1e293b; border: 1px solid #334155; border-radius: 8px;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0;">
+                    <input type="checkbox" name="rental_controller" value="Yes" style="margin-top: 4px; transform: scale(1.2); accent-color: #0ea5e9;">
+                    <div>
+                        <span style="color: #ffffff; font-weight: bold; font-size: 1.1rem;">Add a Rental Controller ($10 Flat Rate)</span>
+                        <p style="color: #94a3b8; font-size: 0.9rem; margin: 5px 0 0 0; line-height: 1.4;">
+                            <strong style="color: #f59e0b;">*Note:</strong> This option is exclusively for local drop-off customers. Keep gaming while your gear is on the workbench!
+                        </p>
+                    </div>
+                </label>
+            </div>
+ 
+            <div class="form-group" style="background: #333; padding: 15px; border-radius: 5px; border: 1px solid #555;">
+                <label style="color: #ffd700;">Service Speed</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="turnaround" value="Standard" checked> Standard (&lt; 2 Weeks)</label>
+                    <label><input type="radio" name="turnaround" value="Rush Service (+$50)"> ⚡ Rush Service (+$50)</label>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: #ccc; font-style: italic; line-height: 1.4;">
+                    Rush Service moves your controller to the front of the queue with a target 24-hour turnaround starting after physical drop-off/delivery and quote approval (specialty parts subject to stock).
+                </p>
+            </div>
+
+            <!-- DYNAMIC MULTI-CONTROLLER SECTION -->
+            <div id="controllers-container">
+                <div class="controller-block" id="controller-block-1" style="padding: 20px; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px; background: #1e1e1e; position: relative;">
+                    <h4 style="color: #4ade80; margin-top: 0; font-size: 1.2rem; border-bottom: 1px solid #333; padding-bottom: 10px;">Controller 1</h4>
+                    
+                    <div class="form-group">
+                        <label for="controller_model_1">What is your controller model? Please provide model number if you are able to. (Required)</label>
+                        <input type="text" id="controller_model_1" name="controller_model_1" placeholder="e.g., PS5 DualSense, Xbox Elite Series 2" required>
+                    </div>
+
+                    <div class="form-group" style="background: #2a2a2a; padding: 15px; border-radius: 5px; border-left: 4px solid #d9534f; margin-bottom: 20px;">
+                        <label style="color: #ffffff; font-weight: bold;">Is this an official OEM controller or an aftermarket/3rd-party brand?</label>
+                        <div class="radio-group" style="margin-top: 10px;">
+                            <label><input type="radio" name="controller_brand_1" value="Official OEM" required> Official Sony or Microsoft (Standard)</label>
+                            <label><input type="radio" name="controller_brand_1" value="Aftermarket (+$20)"> 3rd-Party / Aftermarket (Scuf, PowerA, HexGaming, etc.) <span style="color: #d9534f; font-weight: bold;">(+$20 Labor Surcharge)</span></label>
+                        </div>
+                    </div>
+
+                    <div class="bdm-widget">
+                        <div class="bdm-header">
+                            <div class="bdm-title">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="17" cy="12" r="1"/></svg>
+                                Identify Your Controller (PlayStation &amp; Xbox)
+                            </div>
+                            <span class="bdm-badge">Read-Only USB Tool</span>
+                        </div>
+
+                        <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 8px;">Plug in a <strong>PS4, PS5 DualSense, DualSense Edge, or Xbox</strong> controller with a <strong>USB data cable</strong> to auto-detect hardware details (read-only&mdash;no settings or calibration are modified).</p>
+                        <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 18px;">Requires a desktop or laptop running Chrome, Edge, or Brave (mobile browsers &amp; Bluetooth are not supported).</p>
+
+                        <div class="bdm-btn-row">
+                            <button type="button" class="bdm-btn-usb" onclick="detectController('playstation', 1)">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                Detect PlayStation (USB)
+                            </button>
+                            <button type="button" class="bdm-btn-usb bdm-btn-xbox" onclick="detectController('xbox', 1)">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                Detect Xbox (USB)
+                            </button>
+                        </div>
+
+                        <div id="usbStatus_1" class="bdm-status"></div>
+
+                        <div id="resultDisplay_1" class="bdm-result-box" aria-live="polite">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                                <p style="color: #0ea5e9; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin: 0;">Detected Hardware Summary</p>
+                                <button type="button" class="bdm-clear-btn" onclick="clearDetection(1)">Clear</button>
+                            </div>
+                            <h4 id="bdmTitle_1" class="bdm-result-title">Not Detected</h4>
+                            <div id="bdmDesc_1" class="bdm-result-desc"></div>
+                            <div id="bdmLock_1"></div>
+                        </div>
+
+                        <!-- Hidden hardware identification fields submitted to Formspree -->
+                        <input type="hidden" id="detected_summary_1" name="controller_1_detected_summary" value="">
+                        <input type="hidden" id="detected_model_1" name="controller_1_detected_model" value="">
+                        <input type="hidden" id="detected_board_1" name="controller_1_detected_board" value="">
+                        <input type="hidden" id="detected_serial_1" name="controller_1_detected_serial" value="">
+                        <input type="hidden" id="detected_color_1" name="controller_1_detected_color" value="">
+                        <input type="hidden" id="detected_bt_mac_1" name="controller_1_detected_bt_mac" value="">
+                        <input type="hidden" id="detected_paired_host_mac_1" name="controller_1_detected_paired_host_mac" value="">
+                        <input type="hidden" id="detected_authenticity_1" name="controller_1_detected_authenticity" value="">
+                        <input type="hidden" id="detected_edge_modules_1" name="controller_1_detected_edge_modules" value="">
+                        <input type="hidden" id="detected_hw_code_1" name="controller_1_detected_hw_code" value="">
+                        <input type="hidden" id="detected_firmware_1" name="controller_1_detected_firmware" value="">
+                        <input type="hidden" id="detected_usb_id_1" name="controller_1_detected_usb_id" value="">
+                        <input type="hidden" id="detected_source_1" name="controller_1_detected_source" value="">
+                        <input type="hidden" id="detected_status_1" name="controller_1_detected_status" value="">
+
+                        <details style="margin-top: 20px;">
+                            <summary>Can't connect via USB? Select PS5 DualSense by FCC ID (Back Label)</summary>
+                            <div style="margin-top: 15px; text-align: left;">
+                                <label style="font-size: 0.8rem; color: #aaa; display: block; margin-bottom: 8px;">Last character of PS5 DualSense FCC ID (Ends in...)</label>
+                                <div style="display: flex; gap: 10px; justify-content: space-between;">
+                                    <button type="button" onclick="manualSelect('1', 1)" class="manual-btn">1</button>
+                                    <button type="button" onclick="manualSelect('A', 1)" class="manual-btn">A</button>
+                                    <button type="button" onclick="manualSelect('B', 1)" class="manual-btn">B</button>
+                                    <button type="button" onclick="manualSelect('C', 1)" class="manual-btn">C</button>
+                                </div>
+                                <p style="font-size: 0.75rem; color: #888; margin-top: 6px;">*Click the last letter/number of your FCC ID to lock in your board family.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" onclick="addController()" style="background: #334155; color: #fff; border: 1px dashed #94a3b8; padding: 12px 20px; border-radius: 5px; cursor: pointer; width: 100%; margin-bottom: 25px; font-weight: bold; font-size: 1rem; transition: background 0.2s;">
+                + Add Another Controller
+            </button>
+            <!-- END DYNAMIC MULTI-CONTROLLER SECTION -->
+
+            <div class="form-group">
+                <label for="referral_source">How did you hear about us?</label>
+                <select id="referral_source" name="referral_source" style="width: 100%; padding: 12px; border: 1px solid #555; background-color: #333; color: #f5f5f5; border-radius: 5px;">
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="Google Search">Google Search</option>
+                    <option value="Google Maps">Google Maps</option>
+                    <option value="Facebook/Instagram">Facebook / Instagram</option>
+                    <option value="Reddit">Reddit</option>
+                    <option value="Nextdoor">Nextdoor</option>
+                    <option value="Word of Mouth">Friend / Word of Mouth</option>
+                    <option value="Return Customer">I am a Return Customer</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Please describe the issue or the custom build you want. (Required)</label>
+                <textarea id="description" name="description" placeholder="For repairs, please describe the problem. For custom builds, please list the features, colors, and upgrades you want." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="controller_photo">Upload a Photo of Your Controller (Optional):</label>
+                <input type="file" id="controller_photo" name="upload" accept="image/png, image/jpeg, image/webp">
+            </div>
+
+            <div style="background-color: #252525; padding: 15px; border-radius: 5px; border: 1px solid #444; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 0.9rem; color: #ccc;">Flexible Payment Options:</span>
+                <img src="images/afterpay.png" alt="Afterpay" style="height: 20px;">
+            </div>
+
+            <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 20px; font-style: italic;">
+                *Please allow up to 24 hours for a reply with your quote and shipping instructions.
+            </p>
+
+<div class="form-group" style="margin-top: 20px; margin-bottom: 25px;">
+    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #ccc;">
+        <input type="checkbox" name="terms_agreed" required style="margin-top: 3px; transform: scale(1.2);">
+        <span>I have read and agree to the <button type="button" onclick="openTermsModal()" style="background: none; border: none; padding: 0; font: inherit; color: #0ea5e9; text-decoration: underline; cursor: pointer;">Terms and Conditions</button>, including the 30-day payment policy.</span>
+    </label>
+</div>
+
+
+
+            <div class="submit-estimate-row">
+                <button type="submit" class="btn" style="margin: 0;">Send Request</button>
+                <div class="estimate-box">
+                    <span class="estimate-label">Est. Total (incl. ~10% Tax/Buffer)</span>
+                    <span id="estimateDisplay" class="estimate-amount">$0.00</span>
+                    <span id="estimateNote" class="estimate-note">Subject to final quote</span>
+                </div>
+                <input type="hidden" id="estimated_total" name="estimated_total" value="$0.00">
+            </div>
+
+           
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>512 Controller Clinic - Austin, Texas</p>
+        <p>"Reducing e-waste, one controller at a time."</p>
+        <p style="display:none"> Text Only: <a href="sms:8337145848">833.714.5848</a> </p>
+        <p> Email: <a href="mailto:512ccatx@gmail.com">512ccatx@gmail.com</a> </p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/profile.php?id=61583093071897" target="_blank" rel="noopener noreferrer">
+                <img src="images/facebook_logo.png" alt="512 Controller Clinic on Facebook">
+            </a>
+            <a href="https://www.instagram.com/512controllerclinic" target="_blank" rel="noopener noreferrer">
+                <img src="images/instagram_logo.png" alt="512 Controller Clinic on Instagram">
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script src="controller-id.js"></script>
+<script>
+
+function openTermsModal() {
+    document.getElementById('termsModal').style.display = 'flex';
+}
+
+function closeTermsModal() {
+    document.getElementById('termsModal').style.display = 'none';
+}
+
+// Close modal if user clicks outside the modal box
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('termsModal');
+    if (event.target === modal) {
+        closeTermsModal();
+    }
+});
+
+
+    // --- MULTI-CONTROLLER UI LOGIC ---
+    let controllerCount = 1;
+
+    function addController() {
+        controllerCount++;
+        const container = document.getElementById('controllers-container');
+
+        const blockHTML = `
+        <div class="controller-block" id="controller-block-${controllerCount}" style="padding: 20px; border: 1px solid #444; border-radius: 8px; margin-bottom: 20px; background: #1e1e1e; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px;">
+                <h4 style="color: #4ade80; margin: 0; font-size: 1.2rem;">Controller ${controllerCount}</h4>
+                <button type="button" onclick="removeController(${controllerCount})" style="background: #ef4444; color: #fff; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold;">✕ Remove</button>
+            </div>
+
+            <div class="form-group">
+                <label for="controller_model_${controllerCount}">What is your controller model? Please provide model number if you are able to. (Required)</label>
+                <input type="text" id="controller_model_${controllerCount}" name="controller_model_${controllerCount}" placeholder="e.g., PS5 DualSense, Xbox Elite Series 2" required>
+            </div>
+
+            <div class="form-group" style="background: #2a2a2a; padding: 15px; border-radius: 5px; border-left: 4px solid #d9534f; margin-bottom: 20px;">
+                <label style="color: #ffffff; font-weight: bold;">Is this an official OEM controller or an aftermarket/3rd-party brand?</label>
+                <div class="radio-group" style="margin-top: 10px;">
+                    <label><input type="radio" name="controller_brand_${controllerCount}" value="Official OEM" required> Official Sony or Microsoft (Standard)</label>
+                    <label><input type="radio" name="controller_brand_${controllerCount}" value="Aftermarket (+$20)"> 3rd-Party / Aftermarket (Scuf, PowerA, HexGaming, etc.) <span style="color: #d9534f; font-weight: bold;">(+$20 Labor Surcharge)</span></label>
+                </div>
+            </div>
+
+            <div class="bdm-widget">
+                <div class="bdm-header">
+                    <div class="bdm-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="17" cy="12" r="1"/></svg>
+                        Identify Your Controller (PlayStation &amp; Xbox)
+                    </div>
+                    <span class="bdm-badge">Read-Only USB Tool</span>
+                </div>
+
+                <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 8px;">Plug in a <strong>PS4, PS5 DualSense, DualSense Edge, or Xbox</strong> controller with a <strong>USB data cable</strong> to auto-detect hardware details (read-only&mdash;no settings or calibration are modified).</p>
+                <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 18px;">Requires a desktop or laptop running Chrome, Edge, or Brave (mobile browsers &amp; Bluetooth are not supported).</p>
+
+                <div class="bdm-btn-row">
+                    <button type="button" class="bdm-btn-usb" onclick="detectController('playstation', ${controllerCount})">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        Detect PlayStation (USB)
+                    </button>
+                    <button type="button" class="bdm-btn-usb bdm-btn-xbox" onclick="detectController('xbox', ${controllerCount})">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        Detect Xbox (USB)
+                    </button>
+                </div>
+
+                <div id="usbStatus_${controllerCount}" class="bdm-status"></div>
+
+                <div id="resultDisplay_${controllerCount}" class="bdm-result-box" aria-live="polite">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                        <p style="color: #0ea5e9; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin: 0;">Detected Hardware Summary</p>
+                        <button type="button" class="bdm-clear-btn" onclick="clearDetection(${controllerCount})">Clear</button>
+                    </div>
+                    <h4 id="bdmTitle_${controllerCount}" class="bdm-result-title">Not Detected</h4>
+                    <div id="bdmDesc_${controllerCount}" class="bdm-result-desc"></div>
+                    <div id="bdmLock_${controllerCount}"></div>
+                </div>
+
+                <!-- Hidden hardware identification fields submitted to Formspree -->
+                <input type="hidden" id="detected_summary_${controllerCount}" name="controller_${controllerCount}_detected_summary" value="">
+                <input type="hidden" id="detected_model_${controllerCount}" name="controller_${controllerCount}_detected_model" value="">
+                <input type="hidden" id="detected_board_${controllerCount}" name="controller_${controllerCount}_detected_board" value="">
+                <input type="hidden" id="detected_serial_${controllerCount}" name="controller_${controllerCount}_detected_serial" value="">
+                <input type="hidden" id="detected_color_${controllerCount}" name="controller_${controllerCount}_detected_color" value="">
+                <input type="hidden" id="detected_bt_mac_${controllerCount}" name="controller_${controllerCount}_detected_bt_mac" value="">
+                <input type="hidden" id="detected_paired_host_mac_${controllerCount}" name="controller_${controllerCount}_detected_paired_host_mac" value="">
+                <input type="hidden" id="detected_authenticity_${controllerCount}" name="controller_${controllerCount}_detected_authenticity" value="">
+                <input type="hidden" id="detected_edge_modules_${controllerCount}" name="controller_${controllerCount}_detected_edge_modules" value="">
+                <input type="hidden" id="detected_hw_code_${controllerCount}" name="controller_${controllerCount}_detected_hw_code" value="">
+                <input type="hidden" id="detected_firmware_${controllerCount}" name="controller_${controllerCount}_detected_firmware" value="">
+                <input type="hidden" id="detected_usb_id_${controllerCount}" name="controller_${controllerCount}_detected_usb_id" value="">
+                <input type="hidden" id="detected_source_${controllerCount}" name="controller_${controllerCount}_detected_source" value="">
+                <input type="hidden" id="detected_status_${controllerCount}" name="controller_${controllerCount}_detected_status" value="">
+
+                <details style="margin-top: 20px;">
+                    <summary>Can't connect via USB? Select PS5 DualSense by FCC ID (Back Label)</summary>
+                    <div style="margin-top: 15px; text-align: left;">
+                        <label style="font-size: 0.8rem; color: #aaa; display: block; margin-bottom: 8px;">Last character of PS5 DualSense FCC ID (Ends in...)</label>
+                        <div style="display: flex; gap: 10px; justify-content: space-between;">
+                            <button type="button" onclick="manualSelect('1', ${controllerCount})" class="manual-btn">1</button>
+                            <button type="button" onclick="manualSelect('A', ${controllerCount})" class="manual-btn">A</button>
+                            <button type="button" onclick="manualSelect('B', ${controllerCount})" class="manual-btn">B</button>
+                            <button type="button" onclick="manualSelect('C', ${controllerCount})" class="manual-btn">C</button>
+                        </div>
+                        <p style="font-size: 0.75rem; color: #888; margin-top: 6px;">*Click the last letter/number of your FCC ID to lock in your board family.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        `;
+        container.insertAdjacentHTML('beforeend', blockHTML);
+        calculateEstimate();
+    }
+
+    function removeController(id) {
+        const block = document.getElementById(`controller-block-${id}`);
+        if (block) block.remove();
+        calculateEstimate();
+    }
+
+    // --- LIVE PRICE ESTIMATOR (+10% TAX / BUFFER) ---
+    function calculateEstimate() {
+        const blocks = document.querySelectorAll('#controllers-container .controller-block');
+        const numControllers = blocks.length || 1;
+        let subtotal = 0;
+        let hasCustomQuote = false;
+
+        // 1. Services (multiplied by number of controllers)
+        document.querySelectorAll('input[name="service_type"]:checked').forEach(cb => {
+            if (cb.value === 'TMR Install') subtotal += 45 * numControllers;
+            else if (cb.value === 'Repair') subtotal += 25 * numControllers;
+            else if (cb.value === 'Battery Test') subtotal += 5 * numControllers;
+            else if (cb.value === 'Modification' || cb.value === 'Custom Build' || cb.value === 'Other') {
+                hasCustomQuote = true;
+            }
+        });
+
+        // 2. Aftermarket / 3rd-Party Surcharge (+$20 per aftermarket controller)
+        blocks.forEach(block => {
+            const aftermarket = block.querySelector('input[value="Aftermarket (+$20)"]:checked');
+            if (aftermarket) subtotal += 20;
+        });
+
+        // 3. Delivery Method
+        const delivery = document.querySelector('input[name="delivery_method"]:checked');
+        if (delivery && delivery.value === 'Mail-In') {
+            subtotal += 7.50;
+        }
+
+        // 4. Rental Controller ($10 each)
+        const rental = document.querySelector('input[name="rental_controller"]:checked');
+        if (rental) {
+            const qtyInput = document.getElementById('rental_quantity');
+            const qty = (qtyInput && !qtyInput.disabled) ? (parseInt(qtyInput.value, 10) || 1) : 1;
+            subtotal += 10 * qty;
+        }
+
+        // 5. Rush Service (+$50)
+        const rush = document.querySelector('input[name="turnaround"][value="Rush Service (+$50)"]:checked');
+        if (rush) subtotal += 50;
+
+        // 6. Apply +10% tax/buffer estimate
+        const total = subtotal * 1.10;
+        const displayEl = document.getElementById('estimateDisplay');
+        const noteEl = document.getElementById('estimateNote');
+        const hiddenEl = document.getElementById('estimated_total');
+
+        let displayText = `$${total.toFixed(2)}`;
+        if (subtotal === 0 && hasCustomQuote) {
+            displayText = 'Custom Quote';
+            noteEl.textContent = 'Priced after review';
+        } else if (hasCustomQuote) {
+            displayText = `$${total.toFixed(2)}+`;
+            noteEl.textContent = '+ custom mod/build parts (rough estimate)';
+        } else if (numControllers > 1) {
+            noteEl.textContent = `Applies checked services to ${numControllers} controllers; adjusted per unit on quote`;
+        } else {
+            noteEl.textContent = 'Rough estimate only — final quote sent after review';
+        }
+
+        displayEl.textContent = displayText;
+        hiddenEl.value = displayText;
+    }
+
+    // Recalculate whenever any form field changes
+    document.getElementById('repairForm').addEventListener('change', calculateEstimate);
+    document.getElementById('repairForm').addEventListener('input', calculateEstimate);
+    document.addEventListener('DOMContentLoaded', calculateEstimate);
+
+    // =========================================================================
+    // CONTROLLER IDENTIFIER UI GLUE (Powered by controller-id.js)
+    // =========================================================================
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    const DETECTED_FIELD_KEYS = [
+        'summary', 'model', 'board', 'serial', 'color',
+        'bt_mac', 'paired_host_mac', 'authenticity', 'edge_modules',
+        'hw_code', 'firmware', 'usb_id', 'source', 'status'
+    ];
+
+    function setHiddenValue(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+    }
+
+    function clearDetectionFields(index) {
+        DETECTED_FIELD_KEYS.forEach(key => {
+            setHiddenValue(`detected_${key}_${index}`, '');
+        });
+    }
+
+    function clearDetection(index) {
+        clearDetectionFields(index);
+        const display = document.getElementById(`resultDisplay_${index}`);
+        const titleEl = document.getElementById(`bdmTitle_${index}`);
+        const descEl = document.getElementById(`bdmDesc_${index}`);
+        const lockEl = document.getElementById(`bdmLock_${index}`);
+        const status = document.getElementById(`usbStatus_${index}`);
+        if (display) display.style.display = 'none';
+        if (titleEl) {
+            titleEl.textContent = 'Not Detected';
+            titleEl.style.color = '#ffffff';
+        }
+        if (descEl) descEl.innerHTML = '';
+        if (lockEl) lockEl.innerHTML = '';
+        if (status) status.innerHTML = '';
+    }
+
+    function recordDetection(index, info, isError = false) {
+        const display = document.getElementById(`resultDisplay_${index}`);
+        const titleEl = document.getElementById(`bdmTitle_${index}`);
+        const descEl = document.getElementById(`bdmDesc_${index}`);
+        const lockEl = document.getElementById(`bdmLock_${index}`);
+
+        if (isError) {
+            clearDetectionFields(index);
+            display.style.display = 'block';
+            titleEl.textContent = info.headline || 'Detection Notice';
+            titleEl.style.color = '#f87171';
+            descEl.innerHTML = `<p style="margin: 8px 0 0 0; color: #cbd5e1;">${escapeHtml(info.messageOnly || '')}</p>`;
+            lockEl.innerHTML = '';
+            return;
+        }
+
+        const usbId = (info.vendorId && info.productId)
+            ? `VID ${info.vendorId} / PID ${info.productId}`
+            : '';
+
+        // Write hidden hardware identification fields (never overwrites customer's description box)
+        setHiddenValue(`detected_model_${index}`, info.model);
+        setHiddenValue(`detected_board_${index}`, info.board);
+        setHiddenValue(`detected_serial_${index}`, info.serial);
+        setHiddenValue(`detected_color_${index}`, info.color);
+        setHiddenValue(`detected_bt_mac_${index}`, info.btMac);
+        setHiddenValue(`detected_paired_host_mac_${index}`, info.pairedHostMac);
+        setHiddenValue(`detected_authenticity_${index}`, info.authenticity);
+        setHiddenValue(`detected_edge_modules_${index}`, info.edgeModules);
+        setHiddenValue(`detected_hw_code_${index}`, info.hardwareCode);
+        setHiddenValue(`detected_firmware_${index}`, info.firmwareBuild);
+        setHiddenValue(`detected_usb_id_${index}`, usbId);
+        setHiddenValue(`detected_source_${index}`, info.source);
+        setHiddenValue(`detected_status_${index}`, info.identificationStatus);
+
+        const isPlayStation = info.platform === 'PlayStation';
+        const evidenceLabel = isPlayStation ? 'Authenticity Probe' : 'USB Identification Evidence';
+
+        const summaryParts = [];
+        if (info.model) summaryParts.push(info.model);
+        if (info.board && !info.board.startsWith('Not ')) summaryParts.push(`Board: ${info.board}`);
+        if (info.hardwareCode) summaryParts.push(`HW: ${info.hardwareCode}`);
+        if (info.firmwareBuild) summaryParts.push(`FW: ${info.firmwareBuild}`);
+        if (info.serial) summaryParts.push(`Serial: ${info.serial}`);
+        if (info.color && !info.color.startsWith('Not ')) summaryParts.push(`Color: ${info.color}`);
+        if (info.btMac) summaryParts.push(`Controller BT MAC: ${info.btMac}`);
+        if (info.pairedHostMac) summaryParts.push(`Paired Host MAC: ${info.pairedHostMac}`);
+        if (info.edgeModules) summaryParts.push(`Edge Modules: ${info.edgeModules}`);
+        if (usbId) summaryParts.push(`USB: ${usbId}`);
+        if (info.authenticity) summaryParts.push(`${isPlayStation ? 'Probe' : 'USB Evidence'}: ${info.authenticity}`);
+        if (info.identificationStatus) summaryParts.push(`Read: ${info.identificationStatus}`);
+        if (info.source) summaryParts.push(`Source: ${info.source}`);
+        setHiddenValue(`detected_summary_${index}`, summaryParts.join(' | '));
+
+        // Render clean hardware summary UI
+        const headline = info.headline || (
+            info.board && !info.board.startsWith('Not ') ? info.board : info.model
+        );
+        display.style.display = 'block';
+        titleEl.textContent = headline || 'Controller Detected';
+        titleEl.style.color = (info.isClone || info.isUnrecognizedDevice) ? '#fbbf24' : '#ffffff';
+
+        const rows = [];
+        if (info.model) rows.push(['Controller', info.model]);
+        if (info.board) rows.push(['Board Revision', info.board]);
+        if (info.hardwareCode) rows.push(['Raw Hardware Code', info.hardwareCode]);
+        if (info.firmwareBuild) rows.push(['Firmware Build', info.firmwareBuild]);
+        if (info.serial) {
+            rows.push([info.serialLabel || 'Serial Number', info.serial]);
+        } else if (info.source === 'USB / WebHID' && isPlayStation && info.model && info.model.includes('DualSense')) {
+            rows.push(['Serial Number', 'Unavailable (0x80/0x81 blocked or unverified)']);
+        }
+        if (info.color) rows.push(['Shell Color', info.color]);
+        if (info.btMac) rows.push(['Controller BT MAC', info.btMac]);
+        if (info.pairedHostMac) rows.push(['Paired Host MAC', info.pairedHostMac]);
+        if (info.edgeModules) rows.push(['Edge Modules', info.edgeModules]);
+        if (usbId) rows.push(['USB ID', usbId]);
+        if (info.authenticity) rows.push([evidenceLabel, info.authenticity]);
+        if (info.identificationStatus) rows.push(['Read Status', info.identificationStatus]);
+        if (info.source) rows.push(['Read Source', info.source]);
+        if (info.note) rows.push(['Note', info.note]);
+
+        descEl.innerHTML = `<div class="bdm-result-grid">${rows.map(([k, v]) =>
+            `<span class="bdm-result-label">${escapeHtml(k)}:</span><span class="bdm-result-val">${escapeHtml(v)}</span>`
+        ).join('')}</div>`;
+
+        let badges = '<span class="bdm-lock-badge">&#10003; Hardware identification attached to your request</span>';
+        if (info.isClone) {
+            badges += '<br><span class="bdm-warn-badge">&#9888; Suspected 3rd-party/clone detected &mdash; please verify brand selection above.</span>';
+        } else if (info.isUnrecognizedDevice) {
+            badges += '<br><span class="bdm-warn-badge">&#9888; Unrecognized Microsoft USB device &mdash; confirm you selected your controller or enter the model manually.</span>';
+        }
+        lockEl.innerHTML = badges;
+
+        // Auto-fill Controller Model input only if still empty and device was recognized as a controller
+        const modelInput = document.getElementById(`controller_model_${index}`);
+        if (modelInput && !modelInput.value.trim() && info.model && !info.isUnrecognizedDevice) {
+            const cleanColor = (info.color && !info.color.startsWith('Unknown') && !info.color.startsWith('Not '))
+                ? ` - ${info.color.replace(/\s*\(Code [^)]+\)/, '')}`
+                : '';
+            modelInput.value = `${info.model}${cleanColor}`;
+        }
+    }
+
+    function manualSelect(idChar, index) {
+        let board = '';
+        if (idChar === '1') board = 'BDM-010 (FCC ID ends in 1)';
+        else if (idChar === 'A') board = 'BDM-020 or BDM-030 (FCC ID ends in A)';
+        else if (idChar === 'B') board = 'BDM-040 or BDM-050 (FCC ID ends in B)';
+        else if (idChar === 'C') board = 'BDM-060 (FCC ID ends in C)';
+
+        const status = document.getElementById(`usbStatus_${index}`);
+        if (status) status.innerHTML = "<span class='text-green'>Manual FCC ID saved.</span>";
+
+        recordDetection(index, {
+            headline: board.split(' (')[0],
+            platform: 'PlayStation',
+            model: 'Sony DualSense (PS5)',
+            board: board,
+            identificationStatus: 'Manual FCC ID selection',
+            source: 'Manual FCC ID',
+            note: 'Selected manually via back-label FCC ID'
+        }, false);
+    }
+
+    async function detectController(platform, index) {
+        // Synchronously reset any prior detection fields & summary card so stale hardware
+        // cannot remain attached if the customer switches controllers, cancels, or hits an error.
+        // Customer-entered model text and #description notes are intentionally untouched.
+        clearDetection(index);
+        const status = document.getElementById(`usbStatus_${index}`);
+
+        if (!window.ControllerIdentifier) {
+            status.innerHTML = "<span class='text-red'>Identifier script failed to load. Please refresh the page.</span>";
+            return;
+        }
+
+        status.innerHTML = `<span class='text-blue'>Waiting for ${platform === 'xbox' ? 'Xbox' : 'PlayStation'} USB selection...</span>`;
+
+        try {
+            const result = platform === 'xbox'
+                ? await window.ControllerIdentifier.identifyXbox()
+                : await window.ControllerIdentifier.identifyPlayStation();
+
+            recordDetection(index, result, false);
+            if (result.isClone) {
+                status.innerHTML = "<span class='text-yellow'>Controller detected — flagged as suspected clone/3rd-party.</span>";
+            } else if (result.isUnrecognizedDevice) {
+                status.innerHTML = "<span class='text-yellow'>Microsoft USB device selected, but PID is not a known Xbox controller.</span>";
+            } else {
+                status.innerHTML = `<span class='text-green'>${escapeHtml(result.platform)} Controller Identified!</span>`;
+            }
+        } catch (err) {
+            const code = err && err.code;
+            const msg = (err && err.message) ? err.message : 'Controller detection failed.';
+
+            if (code === 'CANCELLED') {
+                clearDetectionFields(index);
+                status.innerHTML = `<span class='text-yellow'>${escapeHtml(msg)}</span>`;
+            } else if (code === 'BLUETOOTH_OR_MISSING_REPORT') {
+                status.innerHTML = "<span class='text-yellow'>Connected via Bluetooth or charge-only cable?</span>";
+                recordDetection(index, {
+                    headline: 'Use a USB Data Cable',
+                    messageOnly: msg
+                }, true);
+            } else if (code === 'INVALID_REPORT') {
+                status.innerHTML = "<span class='text-yellow'>Hardware report incomplete.</span>";
+                recordDetection(index, {
+                    headline: 'Hardware Read Incomplete',
+                    messageOnly: msg + ' You can still submit your request normally or select your PS5 FCC ID below.'
+                }, true);
+            } else {
+                status.innerHTML = `<span class='text-red'>${escapeHtml(msg)}</span>`;
+                recordDetection(index, {
+                    headline: 'Detection Failed',
+                    messageOnly: msg
+                }, true);
+            }
+        }
+    }
+
+    document.getElementById('repairForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Save customer's name for thank-you.html
+    const nameInput = document.getElementById('name').value.trim();
+    if (nameInput) {
+        sessionStorage.setItem('customerName', nameInput);
+    }
+    
+        // Save delivery method for thank-you.html
+    const deliveryInput = document.querySelector('input[name="delivery_method"]:checked');
+    if (deliveryInput) {
+        sessionStorage.setItem('deliveryMethod', deliveryInput.value);
+    }
+
+    try {
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            window.location.href = 'thank-you.html';
+        } else {
+            alert('There was a problem submitting your request. Please try again or email 512ccatx@gmail.com.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Request';
+        }
+    } catch (error) {
+        alert('Network error. Please check your connection and try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Request';
+    }
+});
+    
+    </script>
+    
+<script src="nav.js"></script>
+
+    
+
+<!-- Terms & Conditions Modal Overlay -->
+<div id="termsModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; width: 100%; max-width: 620px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+        
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #334155;">
+            <h3 style="margin: 0; color: #f8fafc; font-size: 1.2rem;">Terms & Conditions</h3>
+            <button type="button" onclick="closeTermsModal()" style="background: transparent; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+        </div>
+
+        <!-- Scrollable Content Body -->
+        <div style="padding: 20px; overflow-y: auto; color: #cbd5e1; font-size: 0.9rem; line-height: 1.6;">
+            <p><strong>1. Scope:</strong> 512 Controller Clinic specializes exclusively in controller diagnostics, repair, refurbishment, and custom mods. We do not service or repair consoles at this time, but have plans to expand soon.</p>
+            
+            <div style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 10px 12px; margin: 12px 0;">
+                <strong style="color: #fbbf24;">30-Day Abandonment Notice:</strong> Completed invoices unpaid after thirty (30) days result in forfeiture and salvage/resale of the controller, unless prior communication and extension arrangements have been confirmed.
+            </div>
+
+            <p><strong>2. Estimates & Billing:</strong> Quotes are preliminary. Any unlisted internal faults discovered during teardown will be paused for authorization before proceeding. Invoices must be settled prior to return shipment or local drop-off collection.</p>
+
+            <p><strong>3. Shipping & Handoff:</strong> Inbound transit safety is the customer's responsibility. Local drop-offs occur at scheduled Anderson Mill meet points. Outbound returns include tracking.</p>
+
+            <p><strong>4. Core Exchange:</strong> Mainboards must be fully functional and free of severe corrosion or failed solder attempts to receive full core value credit.</p>
+
+            <p><strong>5. 1 year Warranty:</strong> Covers parts and workmanship defects. Void on subsequent liquid exposure, drops/impact, or unauthorized third-party teardown for 1 year after invoice is closed out.</p>
+
+            <p><strong>6. Media, Repair Videos & Privacy:</strong> 512 Controller Clinic may photograph or record the repair, cleaning, or modification of your controller for educational, promotional, and social media content. Your privacy is strictly protected—no personal information, including your name, address, contact details, or shipping labels, will ever be shown or shared. If you prefer that your device not be featured in any content, simply let us know in the notes when submitting your service request.</p>
+
+            <p><strong>7. Damaged or Swollen Batteries:</strong> For safety reasons, if your controller's internal battery shows noticeable physical damage or appears inflated/swollen upon inspection, we cannot safely reinstall or ship it back. In these cases, the battery will be replaced for a mandatory $10 charge before your controller is reassembled and returned.</p>
+            
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 12px 20px; border-top: 1px solid #334155; text-align: right;">
+            <button type="button" onclick="closeTermsModal()" style="background: #0ea5e9; color: #fff; border: none; padding: 8px 18px; border-radius: 4px; font-weight: bold; cursor: pointer;">Close</button>
+        </div>
+    </div>
+</div>
+
+    <script src="weather.js"></script>
+
+</body>
+</html>
